@@ -1,0 +1,127 @@
+{
+  "camera": {
+    "position": [0.0, 0.6, -2.58],
+    "target": [0.0, 0.61, 3.0],
+    "up": [0.0, 1.0, 0.0],
+    "fov": 45.0,
+    "near": 0.1,
+    "far": 1000.0
+  },
+  "objects": [
+    {
+      "name": "sphere1",
+      "material": "M_Conductor_Sphere",
+      "position": [-0.4, 0.3, 0.3],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "sphere", "radius": 0.3 }
+      ]
+    },
+    {
+      "name": "sphere2",
+      "material": "M_Conductor_Sphere",
+      "position": [0.4, 0.3, -0.3],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "sphere", "radius": 0.3 }
+      ]
+    },
+    {
+      "name": "ground",
+      "material": "M_Lambert_Gray",
+      "position": [0.0, 0.0, 0.0],
+      "rotation": [-90.0, 0.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "triangle", "v0": [-1.0, -1.0, 0.0], "v1": [1.0, -1.0, 0.0], "v2": [1.0, 1.0, 0.0] },
+        { "type": "triangle", "v0": [-1.0, -1.0, 0.0], "v1": [1.0, 1.0, 0.0], "v2": [-1.0, 1.0, 0.0] }
+      ]
+    },
+    {
+      "name": "ceiling",
+      "material": "M_Lambert_Gray",
+      "position": [0.0, 1.5, 0.0],
+      "rotation": [90.0, 0.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "triangle", "v0": [-1.0, -1.0, 0.0], "v1": [1.0, -1.0, 0.0], "v2": [1.0, 1.0, 0.0] },
+        { "type": "triangle", "v0": [-1.0, -1.0, 0.0], "v1": [1.0, 1.0, 0.0], "v2": [-1.0, 1.0, 0.0] }
+      ]
+    },
+    {
+      "name": "left_wall",
+      "material": "M_Lambert_Red",
+      "position": [-1.0, 0.75, 0.0],
+      "rotation": [0.0, 90.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "triangle", "v0": [-1.0, -0.75, 0.0], "v1": [1.0, -0.75, 0.0], "v2": [1.0, 0.75, 0.0] },
+        { "type": "triangle", "v0": [-1.0, -0.75, 0.0], "v1": [1.0, 0.75, 0.0], "v2": [-1.0, 0.75, 0.0] }
+      ]
+    },
+    {
+      "name": "right_wall",
+      "material": "M_Lambert_Blue",
+      "position": [1.0, 0.75, 0.0],
+      "rotation": [0.0, -90.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "triangle", "v0": [-1.0, -0.75, 0.0], "v1": [1.0, -0.75, 0.0], "v2": [1.0, 0.75, 0.0] },
+        { "type": "triangle", "v0": [-1.0, -0.75, 0.0], "v1": [1.0, 0.75, 0.0], "v2": [-1.0, 0.75, 0.0] }
+      ]
+    },
+    {
+      "name": "back_wall",
+      "material": "M_Lambert_Gray",
+      "position": [0.0, 0.75, 1.0],
+      "rotation": [180.0, 0.0, 0.0],
+      "scale": 1.0,
+      "primitives": [
+        { "type": "triangle", "v0": [-1.0, -0.75, 0.0], "v1": [1.0, -0.75, 0.0], "v2": [1.0, 0.75, 0.0] },
+        { "type": "triangle", "v0": [-1.0, -0.75, 0.0], "v1": [1.0, 0.75, 0.0], "v2": [-1.0, 0.75, 0.0] }
+      ]
+    }
+  ],
+  "materials": {
+    "M_Lambert_Red": { "type": "lambert", "albedo": [0.6, 0.2, 0.2] },
+    "M_Lambert_Blue": { "type": "lambert", "albedo": [0.2, 0.2, 0.6] },
+    "M_Lambert_Gray": { "type": "lambert", "albedo": [0.5, 0.5, 0.5] },
+    "M_Metal_Box1": {
+      "type": "conductor",
+      "eta": [0.5, 0.5, 0.5],
+      "absorption_coefficient": [3.0, 0.5, 0.5],
+      "refraction_color": [1.0, 1.0, 1.0]
+    },
+    "M_Metal_Box2": {
+      "type": "conductor",
+      "eta": [0.3, 1.0, 1.4],
+      "absorption_coefficient": [4.0, 2.5, 2.0],
+      "refraction_color": [1.0, 1.0, 1.0]
+    },
+    "M_Conductor_Sphere": {
+      "type": "conductor",
+      "eta": [0.2, 0.8, 1.5],
+      "absorption_coefficient": [3.2, 1.8, 1.2],
+      "refraction_color": [1.0, 0.9, 0.6]
+    }
+  },
+  "lights": [
+    {
+      "type": "point",
+      "position": [0.0, 0.5, 0.0],
+      "intensity": [1.0, 1.0, 1.0],
+      "attenuation": [0.1, 0.1, 0.1]
+    },
+    {
+      "type": "spot",
+      "position": [0.0, 0.5, -0.5],
+      "direction": [0.0, -0.9, 0.0],
+      "intensity": [1.0, 1.0, 1.0],
+      "attenuation": [0.1, 0.1, 0.1],
+      "inner": 30.0,
+      "outer": 120.0
+    }
+  ]
+}
